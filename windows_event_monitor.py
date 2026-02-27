@@ -187,7 +187,7 @@ class WindowsMonitor:
 
             now_hour = datetime.datetime.now().hour
             is_night = now_hour >= config.ALERT_TIME_RANGE[0] or now_hour < config.ALERT_TIME_RANGE[1]
-            needs_at = (eid == 4625 or (eid == 4624 and is_night)) and (user not in config.IGNORE_AT_ALL_USERS)
+            needs_at = (eid == 4625 or (eid == 4624 and is_night) or eid in [1074, 6004, 6005]) and (user not in config.IGNORE_AT_ALL_USERS)
 
             # --- 修复后的日志记录逻辑 ---
             log_payload = {

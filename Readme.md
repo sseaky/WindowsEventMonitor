@@ -1,6 +1,8 @@
-# Windows Event Feishu Monitor
+# Windows Event Monitor
 
 基于 Python 和 PowerShell 开发的 Windows 事件日志实时监控工具。当系统发生登录、关机、重启等关键安全事件时，通过飞书机器人发送即时卡片通知。
+
+<img src="img/1.png" alt="|" style="zoom:75%;" />
 
 ## 🌟 核心特性
 
@@ -23,9 +25,7 @@
 
 - **必要依赖**:
 
-  Bash
-
-  ```
+  ```Bash
   pip install pywin32 requests loguru
   ```
 
@@ -43,9 +43,7 @@
 
 以**管理员权限**打开 PowerShell，执行以下脚本一键安装 Windows 计划任务：
 
-PowerShell
-
-```
+```PowerShell
 # 部署所有监控任务
 powershell -ExecutionPolicy Bypass -File .\monitor_manager.ps1
 ```
@@ -56,9 +54,7 @@ powershell -ExecutionPolicy Bypass -File .\monitor_manager.ps1
 
 手动触发扫描以验证飞书通知是否正常工作：
 
-Bash
-
-```
+```bash
 python .\windows_event_monitor.py --event 4624 --debug --test
 ```
 
@@ -66,9 +62,7 @@ python .\windows_event_monitor.py --event 4624 --debug --test
 
 如需移除所有已安装的监控任务：
 
-PowerShell
-
-```
+```powershell
 powershell -ExecutionPolicy Bypass -File .\monitor_manager.ps1 clean
 ```
 
